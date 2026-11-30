@@ -76,6 +76,15 @@ public class BloodRouteTestSuite {
         // 5. Search by name (Linear Search)
         CustomLinkedList<Donor> namedDonors = DonorSearchEngine.searchByName(service.getDonorRegistry(), "Tanvir");
         assertCondition(!namedDonors.isEmpty() && namedDonors.get(0).getName().contains("Tanvir"), "DonorSearchEngine.searchByName finds donor by substring");
+
+        // 6. Insert then delete a donor (Linked List insertion + deletion)
+        int before = service.getDonorRegistry().size();
+        service.registerDonor(new Donor("D-900", "Test Donor", BloodType.A_POS, 0, "+8801700000900", true, "Dhaka"));
+        assertCondition(service.getDonorRegistry().size() == before + 1, "registerDonor() inserts a new donor into the registry");
+        assertCondition(service.removeDonor("D-900"), "removeDonor() deletes an existing donor and returns true");
+        assertCondition(service.getDonorRegistry().size() == before
+                && DonorSearchEngine.searchById(service.getDonorRegistry(), "D-900") == null,
+                "Deleted donor can no longer be found by Linear Search");
     }
 
     /**
@@ -162,6 +171,18 @@ public class BloodRouteTestSuite {
             nullBloodCaught = true;
         }
         assertCondition(nullBloodCaught, "Donor constructor rejects null blood group");
+
+        // 5. Removing with an empty ID is rejected; an unknown ID removes nothing
+        boolean emptyIdCaught = false;
+        try {
+            service.removeDonor("  ");
+        } catch (IllegalArgumentException e) {
+            emptyIdCaught = true;
+        }
+        assertCondition(emptyIdCaught, "removeDonor() rejects an empty donor ID");
+        int size = service.getDonorRegistry().size();
+        assertCondition(!service.removeDonor("D-DOES-NOT-EXIST") && service.getDonorRegistry().size() == size,
+                "removeDonor() returns false and leaves the registry unchanged for an unknown ID");
     }
 
     /**

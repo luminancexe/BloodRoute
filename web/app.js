@@ -43,10 +43,10 @@ function initMap() {
         attributionControl: true
     }).setView([23.85, 90.25], 7);
 
-    // Standard OpenStreetMap tiles (Reliable, fast, global)
+    // Standard OpenStreetMap tiles; style.css darkens them to match the theme
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | BloodRoute Bangladesh'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
     // Invalidate size to guarantee immediate rendering
@@ -71,7 +71,7 @@ async function loadNetworkAndDonors() {
         // Update Header Facility Count
         const hospCount = networkData.nodes.filter(n => n.isHospital).length;
         const countEl = document.getElementById('facilityCountText');
-        if (countEl) countEl.textContent = `${hospCount} Facilities Active`;
+        if (countEl) countEl.textContent = `${hospCount} hospitals`;
 
         populateDropdowns();
         initHospitalSearchbar();
@@ -448,10 +448,10 @@ function renderNetworkGraph() {
                 [srcNode.lat, srcNode.lng],
                 [destNode.lat, destNode.lng]
             ], {
-                color: '#334155',
-                weight: 2.5,
-                opacity: 0.5,
-                dashArray: '3, 6'
+                color: '#FB7185',
+                weight: 1.5,
+                opacity: 0.22,
+                dashArray: '2, 6'
             }).addTo(map);
         }
     });
@@ -462,57 +462,37 @@ function renderNetworkGraph() {
         let iconHtml;
 
         if (isHosp) {
-            // Modern Medical Hospital Pin (Crisp SVG vector pin with emergency cross)
+            // Hospital: white tile with a red cross
             iconHtml = `
             <div class="hospital-marker-pin" title="${escapeHtml(node.name)}">
-                <svg width="28" height="36" viewBox="0 0 30 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <filter id="hPinShadow-${node.id}" x="-25%" y="-15%" width="150%" height="140%">
-                            <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.45"/>
-                        </filter>
-                        <linearGradient id="hPinGrad-${node.id}" x1="15" y1="0" x2="15" y2="38" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#3B82F6"/>
-                            <stop offset="60%" stop-color="#1D4ED8"/>
-                            <stop offset="100%" stop-color="#1E3A8A"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M15 37.5C15 37.5 28 24 28 14.5C28 6.5 22.2 0.5 15 0.5C7.8 0.5 2 6.5 2 14.5C2 24 15 37.5 15 37.5Z" 
-                          fill="url(#hPinGrad-${node.id})" stroke="#FFFFFF" stroke-width="1.5" filter="url(#hPinShadow-${node.id})"/>
-                    <circle cx="15" cy="14" r="8.5" fill="#FFFFFF"/>
-                    <rect x="13.5" y="8.5" width="3" height="11" rx="1" fill="#DC2626"/>
-                    <rect x="9.5" y="12.5" width="11" height="3" rx="1" fill="#DC2626"/>
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#E11D48"/>
                 </svg>
             </div>`;
         } else {
-            // Subtle highway intersection dot pin
-            iconHtml = `
-            <div class="intersection-marker-pin" title="${escapeHtml(node.name)}">
-                <svg width="16" height="22" viewBox="0 0 18 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 23.5C9 23.5 17 15 17 9C17 4.5 13.4 0.5 9 0.5C4.6 0.5 1 4.5 1 9C1 15 9 23.5 9 23.5Z" fill="#1E293B" stroke="#64748B" stroke-width="1.2"/>
-                    <circle cx="9" cy="9" r="3.5" fill="#94A3B8"/>
-                </svg>
-            </div>`;
+            // Road junction: small quiet dot
+            iconHtml = `<div class="intersection-marker-pin" title="${escapeHtml(node.name)}"></div>`;
         }
 
         const customIcon = L.divIcon({
             html: iconHtml,
             className: 'custom-node-icon',
-            iconSize: isHosp ? [28, 36] : [16, 22],
-            iconAnchor: isHosp ? [14, 35] : [8, 21]
+            iconSize: isHosp ? [24, 24] : [8, 8],
+            iconAnchor: isHosp ? [12, 12] : [4, 4]
         });
 
         const marker = L.marker([node.lat, node.lng], { icon: customIcon }).addTo(map);
 
         const phoneStr = node.contact ? node.contact.split(',')[0].trim() : '';
         const popupHtml = `<div class="hospital-popup" style="font-family: inherit; min-width: 210px; padding: 2px;">
-            <div style="font-weight: 700; color: #F8FAFC; font-size: 13px; margin-bottom: 4px;">${node.name}</div>
-            <div style="font-size: 11.5px; color: #94A3B8; line-height: 1.45;">
-                <div><strong style="color: #CBD5E1;">Division:</strong> ${node.division || 'Dhaka'}</div>
-                <div><strong style="color: #CBD5E1;">Area:</strong> ${node.area}</div>
-                ${node.address ? `<div style="margin-top: 3px;"><strong style="color: #CBD5E1;">Address:</strong> ${node.address}</div>` : ''}
-                ${phoneStr ? `<div style="margin-top: 4px;"><strong style="color: #CBD5E1;">Hotline:</strong> <a href="tel:${phoneStr}" style="color: #38BDF8; font-weight: 700; text-decoration: none;">${phoneStr}</a></div>` : ''}
+            <div style="font-weight: 700; color: #F4F4F5; font-size: 13px; margin-bottom: 4px;">${node.name}</div>
+            <div style="font-size: 11.5px; color: #A1A1AA; line-height: 1.45;">
+                <div><strong style="color: #D4D4D8;">Division:</strong> ${node.division || 'Dhaka'}</div>
+                <div><strong style="color: #D4D4D8;">Area:</strong> ${node.area}</div>
+                ${node.address ? `<div style="margin-top: 3px;"><strong style="color: #D4D4D8;">Address:</strong> ${node.address}</div>` : ''}
+                ${phoneStr ? `<div style="margin-top: 4px;"><strong style="color: #D4D4D8;">Hotline:</strong> <a href="tel:${phoneStr}" style="color: #FB7185; font-weight: 700; text-decoration: none;">${phoneStr}</a></div>` : ''}
             </div>
-            ${isHosp ? `<button onclick="window.selectHospitalAsRequester(${node.id})" style="margin-top: 9px; width: 100%; background: #DC2626; color: white; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 11px; transition: background 0.15s;">Set as Requester Location</button>` : ''}
+            ${isHosp ? `<button onclick="window.selectHospitalAsRequester(${node.id})" style="margin-top: 9px; width: 100%; background: linear-gradient(135deg, #F43F5E, #BE123C); color: white; border: none; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 11px; transition: background 0.15s;">Use this hospital</button>` : ''}
         </div>`;
 
         marker.bindPopup(popupHtml);
@@ -536,37 +516,18 @@ function renderDonorsOnMap(donors) {
         const offsetLng = (Math.random() - 0.5) * 0.0022;
 
         const isAvail = donor.isAvailable;
-        const mainColor = isAvail ? '#DC2626' : '#64748B';
-        const darkColor = isAvail ? '#991B1B' : '#334155';
-        const lightColor = isAvail ? '#EF4444' : '#94A3B8';
 
-        // Facebook Blood Donation Signature Glossy Teardrop SVG Pin
+        // Donor: round red badge showing the blood group (grey when busy)
         const iconHtml = `
-        <div class="donor-fb-pin ${isAvail ? 'available' : 'busy'}" id="donor-pin-${donor.id}" title="${donor.name} (${donor.bloodType})">
-            <svg width="32" height="40" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <filter id="fbShadow-${donor.id}" x="-25%" y="-15%" width="150%" height="140%">
-                        <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.45"/>
-                    </filter>
-                    <linearGradient id="fbGrad-${donor.id}" x1="17" y1="2" x2="17" y2="40" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="${lightColor}"/>
-                        <stop offset="45%" stop-color="${mainColor}"/>
-                        <stop offset="100%" stop-color="${darkColor}"/>
-                    </linearGradient>
-                </defs>
-                <path d="M17 2C17 2 32 19 32 28C32 35.8 25.3 41 17 41C8.7 41 2 35.8 2 28C2 19 17 2 17 2Z" 
-                      fill="url(#fbGrad-${donor.id})" stroke="#FFFFFF" stroke-width="1.8" filter="url(#fbShadow-${donor.id})"/>
-                <path d="M17 5C17 5 26 19 26 26C25.5 21 21 12 17 5Z" fill="#FFFFFF" fill-opacity="0.35"/>
-                <text x="17" y="32" text-anchor="middle" font-family="'Inter', sans-serif" 
-                      font-weight="900" font-size="11.5" fill="#FFFFFF" letter-spacing="-0.3">${donor.bloodType}</text>
-            </svg>
+        <div class="donor-fb-pin ${isAvail ? 'available' : 'busy'}" id="donor-pin-${donor.id}" title="${escapeHtml(donor.name)} (${donor.bloodType})">
+            <span>${donor.bloodType}</span>
         </div>`;
 
         const donorIcon = L.divIcon({
             html: iconHtml,
             className: 'custom-donor-icon',
-            iconSize: [32, 40],
-            iconAnchor: [16, 39]
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
         });
 
         const marker = L.marker([node.lat + offsetLat, node.lng + offsetLng], { icon: donorIcon }).addTo(map);
@@ -575,13 +536,13 @@ function renderDonorsOnMap(donors) {
         marker.bindPopup(`
             <div style="font-family: inherit; min-width: 190px; padding: 2px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
-                    <strong style="color: #F8FAFC; font-size: 13px;">${donor.name}</strong>
+                    <strong style="color: #F4F4F5; font-size: 13px;">${donor.name}</strong>
                     <span style="background: rgba(220, 38, 38, 0.25); color: #FCA5A5; font-weight: 800; font-size: 11px; padding: 2px 6px; border-radius: 4px;">${donor.bloodType}</span>
                 </div>
-                <div style="font-size: 11.5px; color: #94A3B8; line-height: 1.45;">
-                    <div><strong style="color: #CBD5E1;">Status:</strong> ${donor.isAvailable ? '<span style="color:#10B981;">● Available for Emergency</span>' : '<span style="color:#F87171;">● Busy</span>'}</div>
-                    <div><strong style="color: #CBD5E1;">Direct Phone:</strong> <a href="tel:${donor.phone}" style="color: #38BDF8; font-weight: 700; text-decoration: none;">${donor.phone}</a></div>
-                    <div><strong style="color: #CBD5E1;">Location:</strong> ${donor.area} (${donor.division || 'Dhaka'})</div>
+                <div style="font-size: 11.5px; color: #A1A1AA; line-height: 1.45;">
+                    <div><strong style="color: #D4D4D8;">Status:</strong> ${donor.isAvailable ? '<span style="color:#10B981;">● Available</span>' : '<span style="color:#F87171;">● Busy</span>'}</div>
+                    <div><strong style="color: #D4D4D8;">Phone:</strong> <a href="tel:${donor.phone}" style="color: #FB7185; font-weight: 700; text-decoration: none;">${donor.phone}</a></div>
+                    <div><strong style="color: #D4D4D8;">Location:</strong> ${donor.area} (${donor.division || 'Dhaka'})</div>
                 </div>
             </div>
         `);
@@ -594,6 +555,16 @@ function renderDonorsOnMap(donors) {
  * Sets up button clicks, dropdown changes, and modal controls
  */
 function setupEventListeners() {
+    // Blood group chip pickers: mirror the chosen chip into the hidden <select> that the rest of the code reads
+    document.querySelectorAll('.blood-chips').forEach(group => {
+        const target = document.getElementById(group.dataset.target);
+        group.addEventListener('change', (e) => {
+            if (e.target.type !== 'radio' || !target) return;
+            target.value = e.target.value;
+            target.dispatchEvent(new Event('change'));
+        });
+    });
+
     // Blood Group Dropdown Selector
     const bloodSelect = document.getElementById('bloodTypeSelect');
     if (bloodSelect) {
@@ -660,7 +631,7 @@ async function handleEmergencySearch() {
     const findBtn = document.getElementById('findDonorBtn');
     const btnText = document.getElementById('findDonorBtnText');
     findBtn.disabled = true;
-    if (btnText) btnText.textContent = 'Computing Dijkstra Paths...';
+    if (btnText) btnText.textContent = 'Searching…';
 
     // Clear previous routes and simulation layers
     clearActiveRouteLayers();
@@ -686,10 +657,10 @@ async function handleEmergencySearch() {
             renderMatchResults(currentMatches, requesterNodeId);
         }
     } catch (err) {
-        alert('Failed to execute donor search: ' + err.message);
+        alert('Search failed: ' + err.message);
     } finally {
         findBtn.disabled = false;
-        if (btnText) btnText.textContent = 'Find Compatible Donors';
+        if (btnText) btnText.textContent = 'Find donors';
     }
 }
 
@@ -718,7 +689,7 @@ function runSimulation(steps, matches, requesterNodeId) {
         index++;
 
         // Update HUD text and progress bar
-        if (simBadge) simBadge.textContent = current.action.replace('_', ' ');
+        if (simBadge) simBadge.textContent = SIM_LABELS[current.action] || current.action;
         if (simDescText) simDescText.textContent = current.description;
         if (progressBar) progressBar.style.width = Math.min(100, Math.round((index / totalSteps) * 100)) + '%';
 
@@ -734,6 +705,14 @@ function runSimulation(steps, matches, requesterNodeId) {
 /**
  * Draws temporary visual effects for each Dijkstra exploration event
  */
+const SIM_LABELS = {
+    EXTRACT_MIN: 'Visiting closest stop',
+    EXAMINE_EDGE: 'Checking a road',
+    RELAX_EDGE: 'Found a shorter way',
+    SETTLE_NODE: 'Stop finished',
+    INIT: 'Starting'
+};
+
 function handleSimVisuals(step) {
     const nodeU = networkData.nodes.find(n => n.id === step.u);
     const nodeV = step.v !== -1 ? networkData.nodes.find(n => n.id === step.v) : null;
@@ -758,9 +737,9 @@ function handleSimVisuals(step) {
 
     } else if (step.action === 'EXAMINE_EDGE' && nodeU && nodeV) {
         if (simBadge) {
-            simBadge.style.borderColor = '#38BDF8';
-            simBadge.style.color = '#38BDF8';
-            simBadge.style.backgroundColor = 'rgba(56, 189, 248, 0.15)';
+            simBadge.style.borderColor = '#E4E4E7';
+            simBadge.style.color = '#E4E4E7';
+            simBadge.style.backgroundColor = 'rgba(228, 228, 231, 0.12)';
         }
 
         // Draw exploring beam
@@ -768,7 +747,7 @@ function handleSimVisuals(step) {
             [nodeU.lat, nodeU.lng],
             [nodeV.lat, nodeV.lng]
         ], {
-            color: '#38BDF8',
+            color: '#E4E4E7',
             weight: 3.5,
             opacity: 0.8,
             dashArray: '3, 6'
@@ -805,15 +784,15 @@ function handleSimVisuals(step) {
 
     } else if (step.action === 'SETTLE_NODE' && nodeU) {
         if (simBadge) {
-            simBadge.style.borderColor = '#A855F7';
-            simBadge.style.color = '#A855F7';
-            simBadge.style.backgroundColor = 'rgba(168, 85, 247, 0.15)';
+            simBadge.style.borderColor = '#FB7185';
+            simBadge.style.color = '#FB7185';
+            simBadge.style.backgroundColor = 'rgba(251, 113, 133, 0.15)';
         }
 
         const settledMarker = L.circleMarker([nodeU.lat, nodeU.lng], {
             radius: 10,
-            color: '#A855F7',
-            fillColor: '#A855F7',
+            color: '#FB7185',
+            fillColor: '#FB7185',
             fillOpacity: 0.2,
             weight: 2
         }).addTo(map);
@@ -887,18 +866,18 @@ function renderMatchResults(matches, requesterNodeId) {
         item.className = 'donor-card-item' + (idx === 0 ? ' active' : '');
         item.dataset.donorId = m.donor.id;
 
-        const distText = m.roadDistanceKm === 0.0 ? 'On-site' : `${m.roadDistanceKm.toFixed(2)} km`;
-        const etaText = m.estimatedTimeMinutes <= 0.0 ? '< 1m transit' : `~${Math.round(m.estimatedTimeMinutes)}m transit`;
+        const distText = m.roadDistanceKm === 0.0 ? 'Here' : `${m.roadDistanceKm.toFixed(1)} km`;
+        const etaText = m.estimatedTimeMinutes <= 0.0 ? 'under 1 min' : `about ${Math.round(m.estimatedTimeMinutes)} min`;
 
         item.innerHTML = `
             <div class="donor-left-wrap">
-                <span class="rank-index">#${idx + 1}</span>
+                <span class="rank-index">${idx + 1}</span>
                 <span class="donor-type-chip">${m.donor.bloodType}</span>
                 <div class="donor-info-block">
                     <span class="donor-card-name">${escapeHtml(m.donor.name)}</span>
                     <div class="donor-card-sub">
                         <span>${escapeHtml(m.donor.area)}</span>
-                        <span>•</span>
+                        <span class="dot-sep">·</span>
                         <span class="donor-card-phone">${escapeHtml(m.donor.phone)}</span>
                     </div>
                 </div>
@@ -946,15 +925,15 @@ function displayFeaturedDonor(match, requesterNodeId) {
     const dsaText = document.getElementById('heroDsaDistanceText');
     if (dsaText) {
         dsaText.textContent = match.roadDistanceKm === 0.0
-            ? 'Graph Distance: 0.00 km (Facility On-site)'
-            : `Graph Distance: ${match.roadDistanceKm.toFixed(2)} km (via Min-Heap)`;
+            ? '0 km (same hospital)'
+            : `${match.roadDistanceKm.toFixed(2)} km`;
     }
 
     // Build Dijkstra Node Sequence Breadcrumbs
     const pathContainer = document.getElementById('heroPathSequence');
     if (pathContainer) {
         if (!match.routePath || match.routePath.length <= 1) {
-            pathContainer.innerHTML = `<span class="crumb-step">Facility On-site Responder (No Transit Required)</span>`;
+            pathContainer.innerHTML = `<span class="crumb-step">Donor is at this hospital</span>`;
         } else {
             const stepNames = match.routePath.map(nodeId => {
                 const node = networkData.nodes.find(n => n.id === nodeId);
@@ -1001,17 +980,17 @@ async function fetchAndRenderRealRoadRoute(requesterNodeId, match) {
 
     // Case A: On-site donor at the same facility
     if (!donorNode || !reqNode || requesterNodeId === match.donor.nodeId) {
-        if (distLabel) distLabel.textContent = 'Road Distance';
+        if (distLabel) distLabel.textContent = 'Distance';
         if (distEl) distEl.textContent = 'On-site';
-        if (distSub) distSub.textContent = 'Facility on-site responder';
+        if (distSub) distSub.textContent = 'Same hospital';
         if (etaEl) etaEl.textContent = '< 1 min';
-        if (etaSub) etaSub.textContent = 'Immediate availability';
-        if (tagEl) tagEl.textContent = 'On-site Responder';
+        if (etaSub) etaSub.textContent = 'Already here';
+        if (tagEl) tagEl.textContent = 'Same hospital';
         if (providerBadge) providerBadge.className = 'provider-pill';
         if (providerText) providerText.textContent = 'Internal Facility';
         if (directionsDrawer) directionsDrawer.classList.add('hidden');
         const onSiteTag = document.getElementById('techSummaryTag');
-        if (onSiteTag) onSiteTag.textContent = 'On-site Facility';
+        if (onSiteTag) onSiteTag.textContent = 'Same hospital';
 
         if (donorNode) {
             map.flyTo([donorNode.lat, donorNode.lng], 15, { duration: 0.6 });
@@ -1020,11 +999,11 @@ async function fetchAndRenderRealRoadRoute(requesterNodeId, match) {
     }
 
     // Set temporary pending calculation state
-    if (distLabel) distLabel.textContent = 'OSRM Road Distance';
-    if (distEl) distEl.textContent = 'Calculating...';
-    if (distSub) distSub.textContent = 'Querying OpenStreetMap network...';
+    if (distLabel) distLabel.textContent = 'Distance';
+    if (distEl) distEl.textContent = 'Loading…';
+    if (distSub) distSub.textContent = 'Getting the road route';
     if (etaEl) etaEl.textContent = '...';
-    if (tagEl) tagEl.textContent = 'Computing OSRM Route...';
+    if (tagEl) tagEl.textContent = 'Loading…';
     if (providerBadge) providerBadge.className = 'provider-pill';
     if (providerText) providerText.textContent = 'OSRM Network';
 
@@ -1039,7 +1018,7 @@ async function fetchAndRenderRealRoadRoute(requesterNodeId, match) {
             // Render high-visibility emerald road line with casing
             activeRoadRouteCasing = L.geoJSON(osrmRoute.geometry, {
                 style: {
-                    color: '#064E3B',
+                    color: '#4C0519',
                     weight: 8,
                     opacity: 0.7,
                     lineCap: 'round',
@@ -1049,7 +1028,7 @@ async function fetchAndRenderRealRoadRoute(requesterNodeId, match) {
 
             activeRoadRouteLayer = L.geoJSON(osrmRoute.geometry, {
                 style: {
-                    color: '#10B981',
+                    color: '#FB7185',
                     weight: 5,
                     opacity: 0.98,
                     lineCap: 'round',
@@ -1065,19 +1044,19 @@ async function fetchAndRenderRealRoadRoute(requesterNodeId, match) {
             });
 
             // Update UI Metrics
-            if (distLabel) distLabel.textContent = 'OSRM Road Distance';
+            if (distLabel) distLabel.textContent = 'Distance';
             if (distEl) distEl.textContent = `${data.distanceKm.toFixed(2)} km`;
-            if (distSub) distSub.textContent = 'Actual street distance';
+            if (distSub) distSub.textContent = 'By road';
             if (etaEl) etaEl.textContent = data.durationMinutes < 1 ? '< 1 min' : `~${Math.round(data.durationMinutes)} mins`;
-            if (etaSub) etaSub.textContent = 'Live road transit duration';
-            if (tagEl) tagEl.textContent = 'OSRM Real Road Network';
+            if (etaSub) etaSub.textContent = 'By car';
+            if (tagEl) tagEl.textContent = 'Real roads (OpenStreetMap)';
             if (providerBadge) providerBadge.className = 'provider-pill';
             if (providerText) providerText.textContent = 'OSRM Live Navigation';
 
             const techTag = document.getElementById('techSummaryTag');
             if (techTag) {
                 const stepCount = (osrmRoute.legs && osrmRoute.legs[0] && osrmRoute.legs[0].steps) ? osrmRoute.legs[0].steps.length : 0;
-                techTag.textContent = `OSRM Road Route • ${stepCount} steps`;
+                techTag.textContent = `${stepCount} steps`;
             }
 
             // Populate Turn-by-Turn Navigation Steps
@@ -1114,12 +1093,12 @@ function renderDijkstraFallback(match, reqNode, donorNode) {
     const providerText = document.getElementById('heroProviderText');
     const directionsDrawer = document.getElementById('directionsDrawer');
 
-    if (distLabel) distLabel.textContent = 'Graph Road Distance';
+    if (distLabel) distLabel.textContent = 'Distance (estimate)';
     if (distEl) distEl.textContent = `${match.roadDistanceKm.toFixed(2)} km`;
-    if (distSub) distSub.textContent = 'Dijkstra graph topology';
+    if (distSub) distSub.textContent = 'From our road map';
     if (etaEl) etaEl.textContent = `~${Math.round(match.estimatedTimeMinutes)} mins`;
-    if (etaSub) etaSub.textContent = 'Computed graph transit';
-    if (tagEl) tagEl.textContent = 'Dijkstra Min-Heap Metric';
+    if (etaSub) etaSub.textContent = 'By car, estimated';
+    if (tagEl) tagEl.textContent = 'Our road map (live map unavailable)';
     if (providerBadge) providerBadge.className = 'provider-pill fallback';
     if (providerText) providerText.textContent = 'Graph Metric (OSRM Offline)';
     if (directionsDrawer) directionsDrawer.classList.add('hidden');
@@ -1253,7 +1232,7 @@ async function handleRegisterDonor(e) {
     const address = document.getElementById('regAddress').value.trim();
 
     if (!name || !phone || isNaN(locationNodeId)) {
-        alert('Please fill out all required fields.');
+        alert('Please fill in name, phone and area.');
         return;
     }
 
@@ -1284,11 +1263,11 @@ async function handleRegisterDonor(e) {
             donorsData = await donorRes.json();
             renderDonorsOnMap(donorsData);
 
-            alert(`Donor successfully enrolled in the emergency registry! Assigned ID: ${result.donor.id}`);
+            alert(`Donor added. ID: ${result.donor.id}`);
         } else {
             alert('Failed to register donor: ' + (result.error || 'Unknown error'));
         }
     } catch (err) {
-        alert('Network error registering donor: ' + err.message);
+        alert('Could not reach the server: ' + err.message);
     }
 }

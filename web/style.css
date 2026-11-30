@@ -4,44 +4,43 @@
    ========================================================================= */
 
 :root {
-    /* Color Palette - Deep Dark Professional Theme */
-    --bg-base: #080D1A;
-    --bg-sidebar: #0D1527;
-    --bg-card: #131E35;
-    --bg-card-hover: #192642;
-    --bg-input: #0A1020;
-    --bg-elevated: #1E2D4A;
+    /* Red aurora + glass palette */
+    --bg-base: #0B0508;
+    --bg-sidebar: rgba(22, 8, 14, 0.55);
+    --bg-card: rgba(255, 255, 255, 0.045);
+    --bg-card-hover: rgba(255, 255, 255, 0.08);
+    --bg-input: rgba(10, 3, 6, 0.55);
+    --bg-elevated: rgba(255, 255, 255, 0.10);
 
-    /* Borders */
-    --border-subtle: #1F2E4D;
-    --border-card: #243556;
-    --border-focus: #38BDF8;
+    /* Hairline glass borders */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-card: rgba(255, 255, 255, 0.12);
+    --border-focus: #FB7185;
 
-    /* Brand & Accent Colors */
-    --primary-red: #DC2626;
-    --primary-red-hover: #EF4444;
-    --primary-red-dark: #991B1B;
-    --primary-red-glow: rgba(220, 38, 38, 0.35);
+    /* One accent family: red */
+    --primary-red: #E11D48;
+    --primary-red-hover: #F43F5E;
+    --primary-red-dark: #9F1239;
+    --primary-red-glow: rgba(225, 29, 72, 0.35);
 
-    --accent-blue: #38BDF8;
-    --accent-blue-deep: #2563EB;
-    --accent-cyan: #06B6D4;
+    --accent-blue: #FB7185;
+    --accent-blue-deep: #E11D48;
+    --accent-cyan: #E4E4E7;
     --status-green: #10B981;
     --status-amber: #F59E0B;
 
-    /* Typography Colors */
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --text-inverse: #0F172A;
+    --text-primary: #F4F4F5;
+    --text-secondary: #C4C4C9;
+    --text-muted: #9A9AA2;
+    --text-inverse: #1A0A10;
 
-    /* Fonts */
+    --glass-blur: blur(18px) saturate(140%);
+
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-    /* Shadows & Transitions */
-    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
-    --shadow-pop: 0 8px 30px rgba(0, 0, 0, 0.6);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.55);
     --transition-fast: 0.15s ease;
     --transition-smooth: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -63,7 +62,7 @@ html, body {
     background-color: var(--bg-base);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -127,9 +126,9 @@ html, body {
 
 .brand-name {
     font-size: 17px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.4px;
-    color: #FFFFFF;
+    color: #FAFAFA;
     line-height: 1.1;
 }
 
@@ -150,11 +149,16 @@ html, body {
     align-items: center;
 }
 
+.header-stat {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
 .telemetry-bar {
     display: flex;
     align-items: center;
     gap: 14px;
-    background-color: rgba(10, 16, 32, 0.65);
+    background-color: rgba(20, 6, 12, 0.65);
     border: 1px solid var(--border-subtle);
     padding: 5px 14px;
     border-radius: 999px;
@@ -212,7 +216,7 @@ html, body {
 }
 
 .btn-header {
-    background-color: rgba(30, 45, 74, 0.6);
+    background-color: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
     font-size: 12px;
@@ -229,7 +233,7 @@ html, body {
 .btn-header:hover {
     background-color: var(--bg-elevated);
     border-color: var(--accent-blue);
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 /* =========================================================================
@@ -320,15 +324,15 @@ html, body {
 }
 
 .section-icon-badge.muted {
-    background-color: rgba(56, 189, 248, 0.12);
-    border-color: rgba(56, 189, 248, 0.25);
+    background-color: rgba(251, 113, 133, 0.12);
+    border-color: rgba(251, 113, 133, 0.25);
     color: var(--accent-blue);
 }
 
 .section-title {
     font-size: 13.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: #FAFAFA;
     letter-spacing: -0.2px;
 }
 
@@ -408,8 +412,8 @@ html, body {
 .form-input:focus {
     outline: none;
     border-color: var(--border-focus);
-    background-color: #0d1529;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    background-color: rgba(10, 3, 6, 0.7);
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.15);
 }
 
 .clear-btn {
@@ -417,7 +421,7 @@ html, body {
     right: 8px;
     width: 22px;
     height: 22px;
-    background: rgba(148, 163, 184, 0.15);
+    background: rgba(255, 255, 255, 0.10);
     border: none;
     border-radius: 50%;
     color: var(--text-secondary);
@@ -431,7 +435,7 @@ html, body {
 
 .clear-btn:hover {
     background: rgba(220, 38, 38, 0.3);
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 /* Custom Dropdown List */
@@ -442,7 +446,7 @@ html, body {
     right: 0;
     max-height: 280px;
     overflow-y: auto;
-    background-color: #0E162B;
+    background-color: rgba(28, 8, 16, 0.85);
     border: 1px solid var(--border-card);
     border-radius: 8px;
     box-shadow: var(--shadow-pop);
@@ -456,7 +460,7 @@ html, body {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--accent-blue);
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(255, 255, 255, 0.04);
     border-top: 1px solid var(--border-subtle);
     display: flex;
     justify-content: space-between;
@@ -464,7 +468,7 @@ html, body {
 
 .dropdown-item {
     padding: 8px 12px;
-    border-bottom: 1px solid rgba(31, 46, 77, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -473,7 +477,7 @@ html, body {
 }
 
 .dropdown-item:hover, .dropdown-item.focused {
-    background-color: rgba(56, 189, 248, 0.12);
+    background-color: rgba(251, 113, 133, 0.12);
 }
 
 .dropdown-item.selected {
@@ -491,7 +495,7 @@ html, body {
 .item-title {
     font-size: 12.5px;
     font-weight: 600;
-    color: #F8FAFC;
+    color: #F4F4F5;
 }
 
 .item-title mark {
@@ -534,7 +538,7 @@ html, body {
 
 /* Selected Facility Card */
 .selected-facility-card {
-    background-color: rgba(10, 16, 32, 0.7);
+    background-color: rgba(20, 6, 12, 0.7);
     border: 1px solid var(--border-subtle);
     border-left: 3px solid var(--primary-red);
     border-radius: 7px;
@@ -563,7 +567,7 @@ html, body {
 .facility-name {
     font-size: 12.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: #FAFAFA;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -587,8 +591,8 @@ html, body {
 }
 
 .btn-locate {
-    background-color: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background-color: rgba(251, 113, 133, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.3);
     color: var(--accent-blue);
     font-size: 11px;
     font-weight: 600;
@@ -603,8 +607,8 @@ html, body {
 }
 
 .btn-locate:hover {
-    background-color: rgba(56, 189, 248, 0.25);
-    color: #FFFFFF;
+    background-color: rgba(251, 113, 133, 0.25);
+    color: #FAFAFA;
 }
 
 /* Select Control */
@@ -632,8 +636,8 @@ html, body {
 .form-select:focus {
     outline: none;
     border-color: var(--border-focus);
-    background-color: #0d1529;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    background-color: rgba(10, 3, 6, 0.7);
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.15);
 }
 
 .select-chevron {
@@ -674,7 +678,7 @@ html, body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #1F2E4D;
+    background-color: rgba(255, 255, 255, 0.10);
     border-radius: 22px;
     transition: all var(--transition-fast);
 }
@@ -686,7 +690,7 @@ html, body {
     width: 16px;
     left: 3px;
     bottom: 3px;
-    background-color: #FFFFFF;
+    background-color: #FAFAFA;
     border-radius: 50%;
     transition: all var(--transition-fast);
 }
@@ -722,7 +726,7 @@ input:checked + .switch-slider::before {
     background-color: var(--primary-red);
     border: none;
     border-radius: 7px;
-    color: #FFFFFF;
+    color: #FAFAFA;
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 700;
@@ -731,24 +735,20 @@ input:checked + .switch-slider::before {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 4px 14px var(--primary-red-glow);
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast);
 }
 
 .btn-dispatch:hover {
     background-color: var(--primary-red-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
 }
 
 .btn-dispatch:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 8px var(--primary-red-glow);
+    background-color: var(--primary-red-dark);
 }
 
 .btn-dispatch:disabled {
-    background-color: #334155;
-    color: #94A3B8;
+    background-color: #3F3F46;
+    color: #A1A1AA;
     box-shadow: none;
     cursor: not-allowed;
     transform: none;
@@ -794,7 +794,7 @@ input:checked + .switch-slider::before {
     width: 36px;
     height: 36px;
     background-color: var(--primary-red);
-    color: #FFFFFF;
+    color: #FAFAFA;
     font-weight: 800;
     font-size: 14px;
     border-radius: 6px;
@@ -821,7 +821,7 @@ input:checked + .switch-slider::before {
 .responder-name {
     font-size: 14px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: #FAFAFA;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -833,8 +833,8 @@ input:checked + .switch-slider::before {
     gap: 3px;
     font-size: 10px;
     font-weight: 600;
-    color: #38BDF8;
-    background: rgba(56, 189, 248, 0.12);
+    color: #FB7185;
+    background: rgba(251, 113, 133, 0.12);
     padding: 1px 5px;
     border-radius: 3px;
     flex-shrink: 0;
@@ -883,7 +883,7 @@ input:checked + .switch-slider::before {
 
 .btn-direct-call:hover {
     background-color: rgba(16, 185, 129, 0.28);
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 /* Key Proximity Metrics Strip */
@@ -922,7 +922,7 @@ input:checked + .switch-slider::before {
 .metric-number {
     font-size: 17px;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #F4F4F5;
     font-family: var(--font-mono);
 }
 
@@ -935,7 +935,7 @@ input:checked + .switch-slider::before {
 .tech-accordion {
     border: 1px solid var(--border-subtle);
     border-radius: 6px;
-    background-color: rgba(11, 17, 32, 0.4);
+    background-color: rgba(0, 0, 0, 0.25);
     overflow: hidden;
 }
 
@@ -981,8 +981,8 @@ input:checked + .switch-slider::before {
 .summary-tag {
     font-size: 9.5px;
     font-weight: 700;
-    color: #38BDF8;
-    background: rgba(56, 189, 248, 0.12);
+    color: #FB7185;
+    background: rgba(251, 113, 133, 0.12);
     padding: 1.5px 6px;
     border-radius: 3px;
     font-family: var(--font-mono);
@@ -1009,7 +1009,7 @@ input:checked + .switch-slider::before {
 }
 
 .tech-field-val {
-    color: #E2E8F0;
+    color: #E4E4E7;
     font-weight: 600;
     font-family: var(--font-mono);
     font-size: 11px;
@@ -1023,7 +1023,7 @@ input:checked + .switch-slider::before {
 
 .tech-path-crumbs {
     font-size: 11px;
-    color: #CBD5E1;
+    color: #D4D4D8;
     line-height: 1.4;
     word-break: break-word;
 }
@@ -1087,7 +1087,7 @@ input:checked + .switch-slider::before {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: rgba(56, 189, 248, 0.12);
+    background: rgba(251, 113, 133, 0.12);
     color: var(--accent-blue);
     display: flex;
     align-items: center;
@@ -1114,7 +1114,7 @@ input:checked + .switch-slider::before {
 }
 
 .step-instruction {
-    color: #E2E8F0;
+    color: #E4E4E7;
     font-weight: 500;
     line-height: 1.3;
 }
@@ -1148,9 +1148,9 @@ input:checked + .switch-slider::before {
 }
 
 .counter-pill {
-    background-color: rgba(56, 189, 248, 0.15);
+    background-color: rgba(251, 113, 133, 0.15);
     color: var(--accent-blue);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(251, 113, 133, 0.3);
     font-size: 10px;
     font-weight: 700;
     font-family: var(--font-mono);
@@ -1188,7 +1188,7 @@ input:checked + .switch-slider::before {
 }
 
 .donor-card-item.active {
-    background-color: rgba(56, 189, 248, 0.12);
+    background-color: rgba(251, 113, 133, 0.12);
     border-color: var(--accent-blue);
 }
 
@@ -1228,7 +1228,7 @@ input:checked + .switch-slider::before {
 .donor-card-name {
     font-size: 12.5px;
     font-weight: 600;
-    color: #F8FAFC;
+    color: #F4F4F5;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1260,7 +1260,7 @@ input:checked + .switch-slider::before {
 }
 
 .distance-pill {
-    background-color: rgba(10, 16, 32, 0.7);
+    background-color: rgba(20, 6, 12, 0.7);
     border: 1px solid var(--border-subtle);
     padding: 2px 7px;
     border-radius: 4px;
@@ -1294,7 +1294,7 @@ input:checked + .switch-slider::before {
 .empty-title {
     font-size: 13px;
     font-weight: 600;
-    color: #E2E8F0;
+    color: #E4E4E7;
 }
 
 .empty-desc {
@@ -1314,12 +1314,12 @@ input:checked + .switch-slider::before {
     left: 18px;
     width: 380px;
     max-width: calc(100% - 36px);
-    background: rgba(13, 21, 39, 0.92);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(24, 8, 14, 0.92);
+    border: 1px solid rgba(251, 113, 133, 0.35);
     border-radius: 10px;
     padding: 12px 14px;
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(251, 113, 133, 0.15);
     z-index: 1000;
     display: flex;
     flex-direction: column;
@@ -1381,7 +1381,7 @@ input:checked + .switch-slider::before {
 .sim-progress-track {
     width: 100%;
     height: 3px;
-    background-color: rgba(31, 46, 77, 0.6);
+    background-color: rgba(255, 255, 255, 0.08);
     border-radius: 2px;
     overflow: hidden;
 }
@@ -1389,7 +1389,7 @@ input:checked + .switch-slider::before {
 .sim-progress-fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #38BDF8, #22C55E);
+    background: linear-gradient(90deg, #9F1239, #FB7185);
     transition: width 0.08s linear;
 }
 
@@ -1403,7 +1403,7 @@ input:checked + .switch-slider::before {
     right: 18px;
     z-index: 1000;
     display: flex;
-    background-color: rgba(13, 21, 39, 0.88);
+    background-color: rgba(24, 8, 14, 0.88);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
     padding: 3px;
@@ -1425,13 +1425,13 @@ input:checked + .switch-slider::before {
 }
 
 .btn-tile-switch:hover {
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .btn-tile-switch.active {
-    background-color: rgba(56, 189, 248, 0.2);
+    background-color: rgba(251, 113, 133, 0.2);
     color: var(--accent-blue);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    border: 1px solid rgba(251, 113, 133, 0.35);
 }
 
 /* =========================================================================
@@ -1444,38 +1444,70 @@ input:checked + .switch-slider::before {
     border: none !important;
 }
 
-.hospital-marker-pin,
-.intersection-marker-pin,
-.donor-fb-pin {
+/* Map markers */
+.hospital-marker-pin {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #FAFAFA;
+    border: 1.5px solid rgba(225, 29, 72, 0.55);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.intersection-marker-pin {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #71717A;
+    border: 1.5px solid #18181B;
+    cursor: pointer;
+}
+
+.donor-fb-pin {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F43F5E, #BE123C);
+    border: 2px solid #FAFAFA;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
     cursor: pointer;
     user-select: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.donor-fb-pin.busy {
+    background: #52525B;
+    border-color: #A1A1AA;
+    color: #E4E4E7;
 }
 
 .hospital-marker-pin:hover,
-.donor-fb-pin:hover {
-    transform: scale(1.22) translateY(-4px);
-    filter: drop-shadow(0 8px 16px rgba(220, 38, 38, 0.5));
-    z-index: 1000 !important;
+.donor-fb-pin:hover,
+.intersection-marker-pin:hover {
+    transform: scale(1.18);
 }
 
 .donor-fb-pin.selected-highlight {
-    transform: scale(1.3) translateY(-6px);
-    filter: drop-shadow(0 0 16px #38BDF8) !important;
-    z-index: 2000 !important;
-}
-
-.intersection-marker-pin:hover {
     transform: scale(1.3);
-    z-index: 999 !important;
+    box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.45), 0 4px 14px rgba(0, 0, 0, 0.6);
+    z-index: 2000 !important;
 }
 
 /* Leaflet Popup Styling */
 .leaflet-popup-content-wrapper {
-    background: #0E162B !important;
+    background: rgba(28, 8, 16, 0.85) !important;
     color: var(--text-primary) !important;
     border: 1px solid var(--border-card) !important;
     border-radius: 10px !important;
@@ -1484,7 +1516,7 @@ input:checked + .switch-slider::before {
 }
 
 .leaflet-popup-tip {
-    background: #0E162B !important;
+    background: rgba(28, 8, 16, 0.85) !important;
     border: 1px solid var(--border-card) !important;
 }
 
@@ -1543,8 +1575,8 @@ input:checked + .switch-slider::before {
     width: 36px;
     height: 36px;
     border-radius: 8px;
-    background-color: rgba(56, 189, 248, 0.15);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background-color: rgba(251, 113, 133, 0.15);
+    border: 1px solid rgba(251, 113, 133, 0.3);
     color: var(--accent-blue);
     display: flex;
     align-items: center;
@@ -1555,7 +1587,7 @@ input:checked + .switch-slider::before {
 .modal-title {
     font-size: 15px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .modal-subtitle {
@@ -1576,7 +1608,7 @@ input:checked + .switch-slider::before {
 }
 
 .modal-close-btn:hover {
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .modal-form {
@@ -1600,7 +1632,7 @@ input:checked + .switch-slider::before {
 }
 
 .btn-secondary {
-    background-color: #1A263E;
+    background-color: rgba(255, 255, 255, 0.10);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
     padding: 9px 18px;
@@ -1613,7 +1645,7 @@ input:checked + .switch-slider::before {
 
 .btn-secondary:hover {
     background-color: var(--bg-elevated);
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 /* =========================================================================
@@ -1697,4 +1729,593 @@ input:checked + .switch-slider::before {
         left: 12px;
         top: 12px;
     }
+}
+
+
+/* =========================================================================
+   RED AURORA BACKGROUND + GLASS SURFACES
+   ========================================================================= */
+
+/* WebGL flow-field background (see shader-bg.js); solid base shows if WebGL is off */
+html, body {
+    background-color: #050208;
+}
+
+#shaderBg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.main-layout {
+    position: relative;
+    z-index: 1;
+}
+
+.app-header,
+.sidebar-panel,
+.modal-card,
+.simulation-hud {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+.app-header {
+    background: rgba(20, 6, 12, 0.45);
+    position: relative;
+    z-index: 600;
+}
+
+.sidebar-panel {
+    background: rgba(20, 6, 12, 0.40);
+}
+
+.panel-section {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    border-color: rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+}
+
+.modal-card {
+    background: rgba(28, 8, 16, 0.70);
+    border-radius: 16px;
+}
+
+.modal-overlay {
+    background: rgba(8, 2, 5, 0.55);
+}
+
+.btn-dispatch {
+    background: linear-gradient(135deg, #F43F5E, #BE123C);
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-dispatch:hover {
+    background: linear-gradient(135deg, #FB7185, #E11D48);
+}
+
+.btn-dispatch:active {
+    background: linear-gradient(135deg, #E11D48, #9F1239);
+}
+
+.map-container {
+    background-color: transparent;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+#heroProviderBadge {
+    display: none !important;
+}
+
+/* =========================================================================
+   CONTROLS: chips, inputs, buttons, dropdowns (glass, one red accent)
+   ========================================================================= */
+
+/* Blood group chip picker */
+.blood-chips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.blood-chip {
+    position: relative;
+    cursor: pointer;
+}
+
+.blood-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.blood-chip span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.blood-chip:hover span {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--text-primary);
+}
+
+.blood-chip input:checked + span {
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.95), rgba(190, 18, 60, 0.95));
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+}
+
+.blood-chip input:focus-visible + span {
+    outline: 2px solid #FB7185;
+    outline-offset: 2px;
+}
+
+.field-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* Inputs and selects */
+.form-input,
+.form-select {
+    height: 40px;
+    border-radius: 10px;
+    font-size: 13px;
+    background-color: rgba(0, 0, 0, 0.28);
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+.form-input:hover,
+.form-select:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.form-input:focus,
+.form-select:focus {
+    background-color: rgba(0, 0, 0, 0.38);
+    border-color: #FB7185;
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Native option lists (register form) follow the dark theme */
+.form-select option,
+.form-select optgroup {
+    background-color: #1C0A11;
+    color: #F4F4F5;
+}
+
+.form-select optgroup {
+    color: #FB7185;
+    font-weight: 700;
+}
+
+/* Hospital search dropdown */
+.combobox-dropdown {
+    top: calc(100% + 6px);
+    border-radius: 12px;
+    padding: 4px;
+    background: rgba(24, 8, 14, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.dropdown-group-header {
+    border-top: none;
+    border-radius: 6px;
+    color: #FB7185;
+    letter-spacing: 0.6px;
+    padding: 8px 10px 4px;
+    background: transparent;
+}
+
+.dropdown-item {
+    border-bottom: none;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 1px 0;
+}
+
+.dropdown-item:hover,
+.dropdown-item.focused {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.dropdown-item.selected {
+    border-left: none;
+    background-color: rgba(225, 29, 72, 0.22);
+}
+
+/* Buttons */
+.btn-header,
+.btn-secondary,
+.btn-locate,
+.btn-direct-call {
+    border-radius: 10px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-header {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px 14px;
+    font-size: 12.5px;
+}
+
+.btn-header:hover {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: rgba(251, 113, 133, 0.5);
+}
+
+.btn-locate {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    padding: 6px 10px;
+}
+
+.btn-locate:hover {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: rgba(251, 113, 133, 0.5);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-dispatch {
+    height: 44px;
+    border-radius: 12px;
+    font-size: 14px;
+    letter-spacing: 0.1px;
+}
+
+.btn-dispatch:disabled {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    box-shadow: none;
+}
+
+.clear-btn:hover {
+    background: rgba(225, 29, 72, 0.35);
+}
+
+/* Keyboard focus ring for every interactive control */
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+.switch-control input:focus-visible + .switch-slider {
+    outline: 2px solid #FB7185;
+    outline-offset: 2px;
+}
+
+/* Cards and panels */
+.panel-section {
+    padding: 16px;
+    gap: 14px;
+}
+
+.section-title {
+    font-size: 15px;
+    letter-spacing: -0.2px;
+}
+
+.donor-card-item {
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.donor-card-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.counter-pill {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #FECDD3;
+}
+
+/* Thin, warm scrollbars */
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(251, 113, 133, 0.4);
+}
+
+/* Leaflet zoom buttons match the glass panels */
+.leaflet-bar a,
+.leaflet-bar a:hover {
+    background: rgba(24, 8, 14, 0.75) !important;
+    color: #F4F4F5 !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+.leaflet-bar {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+.leaflet-control-attribution {
+    background: rgba(10, 3, 6, 0.6) !important;
+    color: #A1A1AA !important;
+}
+
+.leaflet-control-attribution a {
+    color: #FB7185 !important;
+}
+
+/* =========================================================================
+   CLEAN PROFESSIONAL PASS
+   One typeface, neutral greys, red reserved for blood groups and the main action.
+   ========================================================================= */
+
+.metric-number,
+.rank-index,
+.distance-pill,
+.donor-card-phone,
+.tech-field-val,
+.meta-phone,
+.item-phone {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Ranked donor rows */
+.donor-scroll-container {
+    gap: 8px;
+}
+
+.donor-card-item {
+    padding: 10px 12px;
+    gap: 12px;
+}
+
+.donor-card-item:hover {
+    transform: none;
+}
+
+.donor-card-item.active {
+    background: rgba(225, 29, 72, 0.12);
+    border-color: rgba(251, 113, 133, 0.45);
+}
+
+.donor-left-wrap {
+    gap: 10px;
+}
+
+.rank-index {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 12px;
+    text-align: right;
+}
+
+.donor-type-chip {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #F43F5E, #BE123C);
+    border: none;
+}
+
+.donor-card-name {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.donor-card-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.donor-card-phone {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.distance-pill {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.eta-label {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Nearest-donor card */
+.responder-card {
+    border-radius: 14px;
+    padding: 16px;
+    gap: 14px;
+}
+
+.blood-type-tag {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 14px;
+    background: linear-gradient(135deg, #F43F5E, #BE123C);
+}
+
+.responder-name {
+    font-size: 15px;
+}
+
+.responder-location-line {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.status-indicator-live {
+    color: #34D399;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.btn-direct-call {
+    height: 36px;
+    padding: 0 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-primary);
+    font-size: 12.5px;
+}
+
+.btn-direct-call:hover {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: rgba(251, 113, 133, 0.5);
+    color: #FFFFFF;
+}
+
+.responder-metrics-row {
+    border-radius: 12px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.metric-label {
+    font-size: 10.5px;
+    letter-spacing: 0.6px;
+}
+
+.metric-number {
+    font-size: 20px;
+    letter-spacing: -0.3px;
+}
+
+.metric-caption {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.tech-accordion {
+    border-radius: 12px;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.summary-tag {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+    border-radius: 6px;
+}
+
+/* Hospital card + search list text */
+.item-phone,
+.meta-phone {
+    color: var(--text-muted);
+}
+
+.item-badge {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 5px;
+}
+
+.selected-facility-card {
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.facility-icon {
+    color: #FB7185;
+}
+
+/* Section text rhythm */
+.field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.section-subtitle {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.toggle-title {
+    font-size: 13px;
+}
+
+.toggle-desc {
+    font-size: 11.5px;
+}
+
+.empty-title {
+    color: var(--text-primary);
+}
+
+.empty-desc {
+    color: var(--text-muted);
+}
+
+body { font-variant-numeric: tabular-nums; }
+
+/* Dark map: invert the standard OSM tiles (keeps labels readable, no API key needed) */
+.leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(1.6);
+}
+
+.leaflet-container {
+    background: #0E0B0D;
+}
+
+.responder-location-line {
+    flex-wrap: wrap;
+    white-space: normal;
 }

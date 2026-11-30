@@ -46,8 +46,8 @@ The routing engine employs a **hybrid proximity architecture**:
 | Component | Class | Manual Implementation Details | Time Complexity | Role in System |
 |---|---|---|---|---|
 | **DS 1** | `Graph` | Custom Adjacency List with `LocationNode` array and `CustomLinkedList<Edge>[]` | Space: $\mathcal{O}(V + E)$ | Models intersections, medical centers, and bidirectional highway segments. |
-| **DS 2** | `CustomMinHeap` | Binary Min-Heap backed by dynamic array with `siftUp()` and `siftDown()` | Insert: $\mathcal{O}(\log V)$<br>ExtractMin: $\mathcal{O}(\log V)$ | Serves as the priority queue for Dijkstra's algorithm. |
-| **DS 3** | `CustomLinkedList<E>` | Generic singly linked list with head and tail pointers and custom `Iterator` | Append: $\mathcal{O}(1)$<br>Prepend: $\mathcal{O}(1)$<br>Traversal: $\mathcal{O}(N)$ | Stores donor registries, graph edge lists, and reconstructed path vertices. |
+| **DS 2** | `CustomMinHeap` | Binary Min-Heap backed by dynamic array with `siftUp()` and `siftDown()` | Insert: $\mathcal{O}(\log V)$<br>ExtractMin: $\mathcal{O}(\log V)$ | Priority queue for Dijkstra's algorithm, and ranks matched donors nearest-first (insert + extractMin, no extra sort algorithm). |
+| **DS 3** | `CustomLinkedList<E>` | Generic singly linked list with head and tail pointers and custom `Iterator` | Append: $\mathcal{O}(1)$<br>Prepend: $\mathcal{O}(1)$<br>Traversal: $\mathcal{O}(N)$ | Stores the donor registry (insert, delete, traverse), graph edge lists, and reconstructed path vertices. |
 | **ALGO 1** | `DijkstraRouter` | Single-source shortest path using `CustomMinHeap` and predecessor tracking | $\mathcal{O}((V + E) \log V)$ | Calculates minimum network distance and produces the shortest path vertex chain. |
 | **ALGO 2** | `DonorSearchEngine` | Sequential search and biological compatibility filter | $\mathcal{O}(N)$ | Filters available donors by blood compatibility and searches records by ID or name. |
 
@@ -138,7 +138,7 @@ java -cp bin test.bloodroute.BloodRouteTestSuite
 
 ## 🧪 Automated Test Suite Coverage
 
-The test suite (`test.bloodroute.BloodRouteTestSuite`) runs 28 automated tests across 5 categories:
+The test suite (`test.bloodroute.BloodRouteTestSuite`) runs 33 automated tests across 5 categories:
 
 1. **Category 1: Normal Data Testing**:
    - Matching returns ordered compatible donors.
@@ -195,7 +195,7 @@ BloodRoute/
 │   └── app.js                               // Leaflet controller, OSRM routing & simulation
 ├── test/
 │   └── bloodroute/
-│       └── BloodRouteTestSuite.java         // 28-test automated verification suite
+│       └── BloodRouteTestSuite.java         // 33-test automated verification suite
 ├── .gitignore                               // Clean git ignore configuration
 ├── run.bat                                  // One-click compilation and launcher script
 └── README.md                                // Production documentation

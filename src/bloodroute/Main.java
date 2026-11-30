@@ -38,7 +38,7 @@ public class Main {
 
         while (running) {
             printMenu();
-            System.out.print("👉 Select an option (1-8): ");
+            System.out.print("👉 Select an option (1-9): ");
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
@@ -58,18 +58,21 @@ public class Main {
                     handleRegisterDonor(service, scanner);
                     break;
                 case "6":
-                    openBrowser("http://localhost:" + WEB_PORT);
+                    handleRemoveDonor(service, scanner);
                     break;
                 case "7":
-                    runTestSuite();
+                    openBrowser("http://localhost:" + WEB_PORT);
                     break;
                 case "8":
+                    runTestSuite();
+                    break;
+                case "9":
                     System.out.println("\n👋 Shutting down BloodRoute. Stay safe!");
                     webServer.stop();
                     running = false;
                     break;
                 default:
-                    System.out.println("❌ Invalid choice. Please enter a number between 1 and 8.");
+                    System.out.println("❌ Invalid choice. Please enter a number between 1 and 9.");
             }
 
             if (running) {
@@ -97,9 +100,10 @@ public class Main {
         System.out.println(" [3] Search Donor by ID (Algorithm 2: Linear Search)");
         System.out.println(" [4] Emergency Blood Request (Algorithm 1: Dijkstra Shortest Path)");
         System.out.println(" [5] Register New Blood Donor");
-        System.out.println(" [6] Open Real Map Web UI in Browser (http://localhost:" + WEB_PORT + ")");
-        System.out.println(" [7] Run Automated Assessment Rubric Test Suite");
-        System.out.println(" [8] Exit");
+        System.out.println(" [6] Remove a Blood Donor (Linked List deletion)");
+        System.out.println(" [7] Open Real Map Web UI in Browser (http://localhost:" + WEB_PORT + ")");
+        System.out.println(" [8] Run Automated Assessment Rubric Test Suite");
+        System.out.println(" [9] Exit");
         System.out.println("------------------------------------------------------------------------");
     }
 
@@ -294,6 +298,22 @@ public class Main {
             System.out.println("✅ Donor " + name + " (" + bType.getLabel() + ") registered successfully!");
         } catch (Exception e) {
             System.out.println("❌ Registration failed: " + e.getMessage());
+        }
+    }
+
+    private static void handleRemoveDonor(BloodRouteService service, Scanner scanner) {
+        System.out.println("\n--- REMOVE BLOOD DONOR ---");
+        System.out.print("Enter Donor ID to remove (e.g., D-101): ");
+        String id = scanner.nextLine().trim();
+        try {
+            if (service.removeDonor(id)) {
+                System.out.println("✅ Donor " + id + " removed. Registry now has "
+                        + service.getDonorRegistry().size() + " donors.");
+            } else {
+                System.out.println("❌ No donor found with ID " + id + ".");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("❌ " + e.getMessage());
         }
     }
 

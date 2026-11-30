@@ -77,8 +77,8 @@ public class BloodRouteService {
             rawResults.addLast(new MatchResult(donor, dist, etaMinutes, path, reachable));
         }
 
-        // Step 4: Sort matches by road distance (Nearest to Farthest) using Insertion Sort
-        return sortMatchesByProximity(rawResults);
+        // Step 4: Order matches nearest-first by passing them through the CustomMinHeap priority queue
+        return rankMatchesByDistance(rawResults);
     }
 
     public CustomLinkedList<MatchResult> findNearestCompatibleDonors(int requesterNodeId, BloodType neededBloodType) {
@@ -106,6 +106,25 @@ public class BloodRouteService {
         return true;
     }
 
+    /**
+     * Removes a donor from the registry (Linked List deletion).
+     * Uses Linear Search to locate the donor, then unlinks the node.
+     * Complexity: O(n) search + O(n) unlink = O(n).
+     *
+     * @param donorId ID of the donor to remove, e.g. "D-101"
+     * @return true if a donor was removed, false if no donor has that ID
+     */
+    public boolean removeDonor(String donorId) {
+        if (donorId == null || donorId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Donor ID cannot be empty.");
+        }
+        Donor target = DonorSearchEngine.searchById(donorRegistry, donorId.trim());
+        if (target == null) {
+            return false;
+        }
+        return donorRegistry.remove(target);
+    }
+
     public Graph getCityGraph() {
         return cityGraph;
     }
@@ -115,35 +134,30 @@ public class BloodRouteService {
     }
 
     /**
-     * Sorts the matched donors in ascending order of road distance.
-     * Implements in-place / array conversion Insertion Sort.
+     * Orders matched donors nearest-first using the existing CustomMinHeap (Data Structure 2).
+     * No extra sorting algorithm is introduced: each match is inserted into the priority queue
+     * keyed by road distance, then extracted in ascending order.
+     * Complexity: n inserts + n extractMin, each O(log n), so O(n log n) overall.
+     * Unreachable donors have distance = infinity, so they come out last.
      */
-    private CustomLinkedList<MatchResult> sortMatchesByProximity(CustomLinkedList<MatchResult> list) {
+    private CustomLinkedList<MatchResult> rankMatchesByDistance(CustomLinkedList<MatchResult> list) {
         int n = list.size();
         if (n <= 1) return list;
 
-        MatchResult[] array = new MatchResult[n];
+        MatchResult[] byIndex = new MatchResult[n];
+        CustomMinHeap queue = new CustomMinHeap(n);
         int idx = 0;
         for (MatchResult m : list) {
-            array[idx++] = m;
+            byIndex[idx] = m;
+            queue.insert(idx, m.getRoadDistanceKm());
+            idx++;
         }
 
-        // Insertion sort by road distance
-        for (int i = 1; i < n; i++) {
-            MatchResult key = array[i];
-            int j = i - 1;
-            while (j >= 0 && array[j].getRoadDistanceKm() > key.getRoadDistanceKm()) {
-                array[j + 1] = array[j];
-                j--;
-            }
-            array[j + 1] = key;
+        CustomLinkedList<MatchResult> ranked = new CustomLinkedList<>();
+        while (!queue.isEmpty()) {
+            ranked.addLast(byIndex[queue.extractMin().vertexId]);
         }
-
-        CustomLinkedList<MatchResult> sortedList = new CustomLinkedList<>();
-        for (MatchResult m : array) {
-            sortedList.addLast(m);
-        }
-        return sortedList;
+        return ranked;
     }
 
     /**
