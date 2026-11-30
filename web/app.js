@@ -485,12 +485,12 @@ function renderNetworkGraph() {
 
         const phoneStr = node.contact ? node.contact.split(',')[0].trim() : '';
         const popupHtml = `<div class="hospital-popup" style="font-family: inherit; min-width: 210px; padding: 2px;">
-            <div style="font-weight: 700; color: #F4F4F5; font-size: 13px; margin-bottom: 4px;">${node.name}</div>
+            <div style="font-weight: 700; color: #F4F4F5; font-size: 13px; margin-bottom: 4px;">${escapeHtml(node.name)}</div>
             <div style="font-size: 11.5px; color: #A1A1AA; line-height: 1.45;">
-                <div><strong style="color: #D4D4D8;">Division:</strong> ${node.division || 'Dhaka'}</div>
-                <div><strong style="color: #D4D4D8;">Area:</strong> ${node.area}</div>
-                ${node.address ? `<div style="margin-top: 3px;"><strong style="color: #D4D4D8;">Address:</strong> ${node.address}</div>` : ''}
-                ${phoneStr ? `<div style="margin-top: 4px;"><strong style="color: #D4D4D8;">Hotline:</strong> <a href="tel:${phoneStr}" style="color: #FB7185; font-weight: 700; text-decoration: none;">${phoneStr}</a></div>` : ''}
+                <div><strong style="color: #D4D4D8;">Division:</strong> ${escapeHtml(node.division || 'Dhaka')}</div>
+                <div><strong style="color: #D4D4D8;">Area:</strong> ${escapeHtml(node.area)}</div>
+                ${node.address ? `<div style="margin-top: 3px;"><strong style="color: #D4D4D8;">Address:</strong> ${escapeHtml(node.address)}</div>` : ''}
+                ${phoneStr ? `<div style="margin-top: 4px;"><strong style="color: #D4D4D8;">Hotline:</strong> <a href="tel:${encodeURIComponent(phoneStr)}" style="color: #FB7185; font-weight: 700; text-decoration: none;">${escapeHtml(phoneStr)}</a></div>` : ''}
             </div>
             ${isHosp ? `<button onclick="window.selectHospitalAsRequester(${node.id})" style="margin-top: 9px; width: 100%; background: linear-gradient(135deg, #F43F5E, #BE123C); color: white; border: none; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 11px; transition: background 0.15s;">Use this hospital</button>` : ''}
         </div>`;
@@ -519,8 +519,8 @@ function renderDonorsOnMap(donors) {
 
         // Donor: round red badge showing the blood group (grey when busy)
         const iconHtml = `
-        <div class="donor-fb-pin ${isAvail ? 'available' : 'busy'}" id="donor-pin-${donor.id}" title="${escapeHtml(donor.name)} (${donor.bloodType})">
-            <span>${donor.bloodType}</span>
+        <div class="donor-fb-pin ${isAvail ? 'available' : 'busy'}" id="donor-pin-${escapeHtml(donor.id)}" title="${escapeHtml(donor.name)} (${escapeHtml(donor.bloodType)})">
+            <span>${escapeHtml(donor.bloodType)}</span>
         </div>`;
 
         const donorIcon = L.divIcon({
@@ -536,13 +536,13 @@ function renderDonorsOnMap(donors) {
         marker.bindPopup(`
             <div style="font-family: inherit; min-width: 190px; padding: 2px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
-                    <strong style="color: #F4F4F5; font-size: 13px;">${donor.name}</strong>
-                    <span style="background: rgba(220, 38, 38, 0.25); color: #FCA5A5; font-weight: 800; font-size: 11px; padding: 2px 6px; border-radius: 4px;">${donor.bloodType}</span>
+                    <strong style="color: #F4F4F5; font-size: 13px;">${escapeHtml(donor.name)}</strong>
+                    <span style="background: rgba(220, 38, 38, 0.25); color: #FCA5A5; font-weight: 800; font-size: 11px; padding: 2px 6px; border-radius: 4px;">${escapeHtml(donor.bloodType)}</span>
                 </div>
                 <div style="font-size: 11.5px; color: #A1A1AA; line-height: 1.45;">
                     <div><strong style="color: #D4D4D8;">Status:</strong> ${donor.isAvailable ? '<span style="color:#10B981;">● Available</span>' : '<span style="color:#F87171;">● Busy</span>'}</div>
-                    <div><strong style="color: #D4D4D8;">Phone:</strong> <a href="tel:${donor.phone}" style="color: #FB7185; font-weight: 700; text-decoration: none;">${donor.phone}</a></div>
-                    <div><strong style="color: #D4D4D8;">Location:</strong> ${donor.area} (${donor.division || 'Dhaka'})</div>
+                    <div><strong style="color: #D4D4D8;">Phone:</strong> <a href="tel:${encodeURIComponent(donor.phone)}" style="color: #FB7185; font-weight: 700; text-decoration: none;">${escapeHtml(donor.phone)}</a></div>
+                    <div><strong style="color: #D4D4D8;">Location:</strong> ${escapeHtml(donor.area)} (${escapeHtml(donor.division || 'Dhaka')})</div>
                 </div>
             </div>
         `);

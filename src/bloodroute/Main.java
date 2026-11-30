@@ -137,6 +137,30 @@ public class Main {
                     d.getDonorId(), d.getName(), d.getBloodType().getLabel(), area, d.getPhoneNumber(),
                     d.isAvailable() ? "AVAILABLE" : "BUSY");
         }
+        printDonorStatistics(service);
+    }
+
+    /**
+     * Prints simple registry statistics in one traversal of the donor Linked List: O(n).
+     */
+    private static void printDonorStatistics(BloodRouteService service) {
+        BloodType[] types = BloodType.values();
+        int[] perType = new int[types.length];
+        int total = 0;
+        int available = 0;
+        for (Donor d : service.getDonorRegistry()) {
+            total++;
+            if (d.isAvailable()) available++;
+            perType[d.getBloodType().ordinal()]++;
+        }
+        System.out.println("\n--- REGISTRY STATISTICS ---");
+        System.out.printf("Total donors: %d | Available: %d | Busy: %d\n", total, available, total - available);
+        StringBuilder line = new StringBuilder("By blood group: ");
+        for (int i = 0; i < types.length; i++) {
+            line.append(types[i].getLabel()).append('=').append(perType[i]);
+            if (i < types.length - 1) line.append("  ");
+        }
+        System.out.println(line);
     }
 
     private static void handleSearchDonor(BloodRouteService service, Scanner scanner) {
@@ -203,7 +227,13 @@ public class Main {
         System.out.println("\n⚡ Executing Dijkstra Shortest Path & Biological Filtering...");
         long start = System.nanoTime();
         bloodroute.ds.CustomLinkedList<bloodroute.algorithm.DijkstraRouter.SimulationStep> trace = new bloodroute.ds.CustomLinkedList<>();
-        CustomLinkedList<MatchResult> matches = service.findNearestCompatibleDonors(reqNode, bloodType, trace);
+        CustomLinkedList<MatchResult> matches;
+        try {
+            matches = service.findNearestCompatibleDonors(reqNode, bloodType, trace);
+        } catch (IndexOutOfBoundsException | IllegalArgumentException e) {
+            System.out.println("❌ " + e.getMessage() + ". Pick a hospital number from the list above.");
+            return;
+        }
         long elapsed = System.nanoTime() - start;
 
         if (showTrace) {
@@ -254,6 +284,12 @@ public class Main {
                 first = false;
             }
 
+            if (!m.isReachable()) {
+                System.out.printf("#%-3d | %-18s | %-6s | %10s | %10s | %-15s | %s\n",
+                        rank++, d.getName(), d.getBloodType().getLabel(),
+                        "no road", "-", d.getPhoneNumber(), "Not reachable by road");
+                continue;
+            }
             System.out.printf("#%-3d | %-18s | %-6s | %7.2f km | %6.1f min | %-15s | %s\n",
                     rank++, d.getName(), d.getBloodType().getLabel(),
                     m.getRoadDistanceKm(), m.getEstimatedTimeMinutes(), d.getPhoneNumber(), pathSummary);

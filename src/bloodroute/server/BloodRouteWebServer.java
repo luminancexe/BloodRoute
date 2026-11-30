@@ -8,6 +8,7 @@ import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 
 import java.io.*;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -39,7 +40,9 @@ public class BloodRouteWebServer {
     }
 
     public void start() throws IOException {
-        server = HttpServer.create(new InetSocketAddress(port), 0);
+        // Security: bind to the loopback address only, so other machines on the network
+        // cannot reach the donor data or register donors.
+        server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
 
         // API Endpoints
         server.createContext("/api/network", new NetworkHandler());
@@ -151,6 +154,12 @@ public class BloodRouteWebServer {
                 sendResponse(exchange, 405, "{\"error\":\"Method not allowed\"}", "application/json");
                 return;
             }
+            // Security: only accept JSON bodies. Browsers must ask permission (a CORS preflight) before
+            // sending JSON from another site, and we never grant it, so other sites cannot post here.
+            if (!isJsonRequest(exchange)) {
+                sendResponse(exchange, 415, "{\"error\":\"Content-Type must be application/json\"}", "application/json");
+                return;
+            }
 
             String body = readRequestBody(exchange);
             int requesterNodeId = extractInt(body, "requesterNodeId", 0);
@@ -212,6 +221,12 @@ public class BloodRouteWebServer {
                 sendResponse(exchange, 405, "{\"error\":\"Method not allowed\"}", "application/json");
                 return;
             }
+            // Security: only accept JSON bodies. Browsers must ask permission (a CORS preflight) before
+            // sending JSON from another site, and we never grant it, so other sites cannot post here.
+            if (!isJsonRequest(exchange)) {
+                sendResponse(exchange, 415, "{\"error\":\"Content-Type must be application/json\"}", "application/json");
+                return;
+            }
 
             String body = readRequestBody(exchange);
             String id = extractString(body, "donorId", "D-" + (System.currentTimeMillis() % 10000));
@@ -256,9 +271,7 @@ public class BloodRouteWebServer {
         public void handle(HttpExchange exchange) throws IOException {
             // Handle CORS preflight
             if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
-                exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
-                exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, OPTIONS");
-                exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
+                // Security: no cross-origin access is granted; the web map is served from this same origin.
                 exchange.sendResponseHeaders(204, -1);
                 return;
             }
@@ -387,8 +400,15 @@ public class BloodRouteWebServer {
                 path = "/index.html";
             }
 
-            // Map to web directory
-            Path filePath = Paths.get("web" + path);
+            // Map to web directory.
+            // Security: resolve and normalise the path, then refuse anything that escapes the web folder
+            // (e.g. "/../src/..."), so only the front-end files can be downloaded.
+            Path webRoot = Paths.get("web").toAbsolutePath().normalize();
+            Path filePath = webRoot.resolve(path.substring(1)).normalize();
+            if (!filePath.startsWith(webRoot)) {
+                sendResponse(exchange, 403, "403 Forbidden", "text/plain");
+                return;
+            }
             if (!Files.exists(filePath) || Files.isDirectory(filePath)) {
                 sendResponse(exchange, 404, "404 Not Found: " + path, "text/plain");
                 return;
@@ -413,12 +433,17 @@ public class BloodRouteWebServer {
     private void sendResponse(HttpExchange exchange, int statusCode, String response, String contentType) throws IOException {
         byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", contentType);
-        exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
-        exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+        // Security: no Access-Control-Allow-Origin header, so other websites cannot read our responses.
+        exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
         exchange.sendResponseHeaders(statusCode, bytes.length);
         try (OutputStream os = exchange.getResponseBody()) {
             os.write(bytes);
         }
+    }
+
+    private boolean isJsonRequest(HttpExchange exchange) {
+        String type = exchange.getRequestHeaders().getFirst("Content-Type");
+        return type != null && type.toLowerCase().startsWith("application/json");
     }
 
     private String readRequestBody(HttpExchange exchange) throws IOException {
