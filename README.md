@@ -210,5 +210,3 @@ BloodRoute/
    - If internet access is interrupted or the public OSRM server experiences high latency, BloodRoute automatically falls back to rendering the custom Dijkstra graph path with full warning telemetry.
 2. **Speed Calculation**:
    - Estimated driving durations use real-world traffic benchmarks: intra-city transit in Bangladesh averages $35\text{ km/h}$, while national highway transit averages $65\text{ km/h}$.
-
-_GitHub connection test._
